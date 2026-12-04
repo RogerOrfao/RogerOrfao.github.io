@@ -1,0 +1,673 @@
+/* COP 3835 Final Project - Roger Orfao */
+/* Mobile-first: default styles are for phones; min-width media queries enhance tablet and desktop. */
+
+/* Part 1C: consistent colors and typography with CSS variables */
+:root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1b1f2a;
+    --muted: #4b5466;
+    --primary: #2347c5;
+    --primary-text: #ffffff;
+    --accent: #f2a93b;
+    --border: #cfd5e3;
+    --focus: #b54708;
+    --error: #b3261e;
+    --success-bg: #e6f4ea;
+    --success-text: #1e5b32;
+    --header-bg: #ffffff;
+    --shadow: 0 4px 16px rgba(20, 30, 60, 0.08);
+}
+
+/* Part 6E: dark theme, applied by the toggle button through a data-theme attribute */
+[data-theme="dark"] {
+    --bg: #11141c;
+    --surface: #1b2030;
+    --text: #e8ebf3;
+    --muted: #b3bbcc;
+    --primary: #8fa8ff;
+    --primary-text: #0d1220;
+    --accent: #f5b955;
+    --border: #3a4258;
+    --focus: #ffb86b;
+    --error: #ff8a80;
+    --success-bg: #1d3526;
+    --success-text: #b6e3c3;
+    --header-bg: #161a26;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Part 1D: box model - box-sizing includes padding and border in widths */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Part 1B: element selector */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+h3 { font-size: 1.2rem; }
+
+a { color: var(--primary); }
+
+/* Part 3D / 8B: fluid images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Part 4D: visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.table-wrapper:focus-visible,
+.form-status:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+/* Part 4C: skip link hidden off-screen until focused */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    left: 0.5rem;
+}
+
+/* Part 2D: responsive container */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Part 2A: Flexbox for header alignment */
+.header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+/* Part 1B: class selector */
+.logo {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.menu-btn,
+.icon-btn {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Three-line menu icon drawn with CSS */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+
+/* Part 2C / 3C: on phones the navigation is collapsed until the Menu button opens it */
+.primary-nav {
+    display: none;
+    width: 100%;
+}
+
+.primary-nav.is-open {
+    display: block;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-list a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    min-height: 44px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.nav-list a:hover {
+    background: var(--bg);
+    color: var(--primary);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: 2.5rem 0;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.hero-lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Buttons (Part 7E) ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.7rem 1.3rem;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--primary-text);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding: 3rem 0;
+}
+
+.section-alt {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-intro {
+    color: var(--muted);
+    margin-top: 0;
+}
+
+/* Part 7E / 1E: card component with radius and shadow */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+}
+
+.card p {
+    margin-bottom: 0;
+}
+
+/* Part 2B: CSS Grid for About cards (one column on phones) */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* ---------- Skills table (Part 5D) ---------- */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.skills-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+caption {
+    text-align: left;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+}
+
+th,
+td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+thead th {
+    background: var(--primary);
+    color: var(--primary-text);
+}
+
+tbody tr:nth-child(even) {
+    background: var(--bg);
+}
+
+/* ---------- Projects gallery ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.filter-btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* The active filter uses a filled style AND aria-pressed, so meaning is not color-only */
+.filter-btn.is-active {
+    background: var(--primary);
+    color: var(--primary-text);
+    border-color: var(--primary);
+}
+
+.project-count {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Part 2B: CSS Grid gallery */
+.project-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.project-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-body {
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.project-body h3 {
+    margin: 0;
+}
+
+.project-body p {
+    margin: 0;
+}
+
+.tag {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+}
+
+.tech-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tech-list li {
+    font-size: 0.85rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+/* ---------- Contact form (Part 5 / 7) ---------- */
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+fieldset.field {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+label,
+legend {
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+}
+
+.choice {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    display: flex;
+}
+
+.choice input {
+    width: 22px;
+    min-height: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.choice label {
+    font-weight: 400;
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Part 4E: errors are written in text with an icon, not only a red border */
+.error {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--error);
+}
+
+.error:not(:empty)::before {
+    content: "\26A0  ";
+}
+
+/* ID selector (Part 1B) */
+#contact-form .is-invalid {
+    border-color: var(--error);
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.form-status {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+}
+
+.form-status.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-text);
+}
+
+.form-status.error-summary {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    padding: 1.5rem 0;
+    background: var(--header-bg);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.footer-inner p {
+    margin: 0.25rem 0;
+}
+
+/* ---------- Tablet (768px and up) ---------- */
+@media (min-width: 768px) {
+    h1 { font-size: 2.4rem; }
+
+    .about-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 1.75rem;
+    }
+
+    .field-full {
+        grid-column: 1 / -1;
+    }
+
+    /* Part 2C: horizontal navigation bar on larger screens; the Menu button is hidden */
+    .menu-btn {
+        display: none;
+    }
+
+    .primary-nav,
+    .primary-nav.is-open {
+        display: block;
+        width: auto;
+        order: 2;
+    }
+
+    .header-actions {
+        order: 3;
+    }
+
+    .nav-list {
+        flex-direction: row;
+        gap: 0.25rem;
+        padding: 0;
+    }
+
+    .nav-list a {
+        padding: 0.6rem 0.75rem;
+    }
+
+    .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+}
+
+/* ---------- Desktop (1100px and up) ---------- */
+@media (min-width: 1100px) {
+    .hero {
+        padding: 4.5rem 0;
+    }
+
+    .hero-inner {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .hero-text {
+        flex: 1.3;
+    }
+
+    .hero-img {
+        flex: 1;
+        max-width: 420px;
+    }
+
+    h1 { font-size: 2.8rem; }
+
+    .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Part 4 / checklist: respect reduced-motion preferences */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .project-card {
+        transition: transform 0.2s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-3px);
+    }
+}

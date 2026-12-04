@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- COP 3835 Final Project - Personal Portfolio Website - Roger Orfao -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Part 3A: viewport meta tag for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Part 8D: descriptive title and meta description for SEO -->
+    <title>Roger Orfao | Computer Science Student and IT Support Portfolio</title>
+    <meta name="description" content="Portfolio of Roger Orfao, a Computer Science student at Florida International University with IT support experience, web projects, and a live-streamed JavaScript game.">
+    <meta name="author" content="Roger Orfao">
+    <!-- Part 1A: external stylesheet -->
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Part 4C: skip link, visible when it receives keyboard focus -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Part 4A: header landmark with site name, navigation and theme toggle -->
+    <header class="site-header">
+        <div class="container header-bar">
+            <a class="logo" href="#home">Roger Orfao</a>
+
+            <div class="header-actions">
+                <!-- Part 6E: dark/light theme toggle -->
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme">Dark</button>
+
+                <!-- Part 2C / 3C: mobile menu button controls the navigation list -->
+                <button type="button" id="menu-toggle" class="menu-btn" aria-expanded="false" aria-controls="primary-nav">
+                    <span class="menu-icon" aria-hidden="true"></span>
+                    Menu
+                </button>
+            </div>
+
+            <!-- Part 2A: navigation uses Flexbox; collapsed on phones, horizontal on larger screens -->
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Part 2E / 7A: hero section introducing myself, with a working call-to-action -->
+        <section id="home" class="hero">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <p class="eyebrow">Computer Science Student · IT Support</p>
+                    <h1>Hi, I'm Roger. I build things for the web and fix the tech people depend on.</h1>
+                    <p class="hero-lead">I'm studying Computer Science at Florida International University and working in IT support at the FIU Engineering Center. I enjoy turning ideas into working projects, from websites to a game that runs live on YouTube.</p>
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="#projects">See my projects</a>
+                        <a class="btn btn-secondary" href="#contact">Contact me</a>
+                    </div>
+                </div>
+                <!-- Part 4B: decorative image, so it has empty alt text -->
+                <img class="hero-img" src="images/hero.jpg" alt="" width="600" height="600">
+            </div>
+        </section>
+
+        <!-- Part 7B: About Me section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About Me</h2>
+                <div class="about-grid">
+                    <div class="card">
+                        <h3>Who I am</h3>
+                        <p>I'm originally from Caracas, Venezuela, and I speak English and Spanish. I started in tech by helping customers and fixing computers, and that made me want to understand how software is actually built.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Education</h3>
+                        <p><strong>Bachelor of Arts in Computer Science</strong><br>Florida International University<br>Expected graduation: December 2028</p>
+                    </div>
+                    <div class="card">
+                        <h3>Goals</h3>
+                        <p>I'm looking for a Summer 2027 internship in software development or IT support where I can grow my skills, work on real projects and learn from experienced teams.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 5D: Skills section with a structured table -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <h2>Skills</h2>
+                <p class="section-intro">These are the tools and technologies I use most, and where I have used them.</p>
+                <!-- Part 5E: the wrapper scrolls sideways on narrow screens so the table is never clipped -->
+                <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="skills-caption">
+                    <table class="skills-table">
+                        <caption id="skills-caption">Technical skills and experience</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Skill</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Level</th>
+                                <th scope="col">Where I used it</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>HTML5 and CSS3</td><td>Web development</td><td>Intermediate</td><td>COP 3835 labs, this portfolio</td></tr>
+                            <tr><td>JavaScript</td><td>Web development</td><td>Intermediate</td><td>YT-CHAT FC game, class projects</td></tr>
+                            <tr><td>Python</td><td>Programming</td><td>Intermediate</td><td>Chat bridge for YT-CHAT FC, coursework</td></tr>
+                            <tr><td>Git and GitHub</td><td>Tools</td><td>Beginner</td><td>Version control and GitHub Pages</td></tr>
+                            <tr><td>Docker and FFmpeg</td><td>Tools</td><td>Beginner</td><td>Live-stream setup for YT-CHAT FC</td></tr>
+                            <tr><td>Windows and hardware troubleshooting</td><td>IT support</td><td>Advanced</td><td>FIU Engineering Center, Central Madeirense</td></tr>
+                            <tr><td>Customer service</td><td>Soft skills</td><td>Advanced</td><td>Repuestos Pagamenos, IT help desk</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 6G / 2B: Projects gallery, generated by JavaScript from an array of objects -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2>Projects</h2>
+                <p class="section-intro">A few things I've built. Use the buttons to filter by type.</p>
+
+                <!-- Part 6C: filter buttons respond to clicks -->
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="Web" aria-pressed="false">Web</button>
+                    <button type="button" class="filter-btn" data-filter="Game" aria-pressed="false">Game</button>
+                </div>
+
+                <p id="project-count" class="project-count" aria-live="polite"></p>
+
+                <!-- Part 6D: this list is filled in by script.js -->
+                <ul id="project-grid" class="project-grid"></ul>
+
+                <noscript><p>Please turn on JavaScript to see my projects.</p></noscript>
+            </div>
+        </section>
+
+        <!-- Part 5A / 5B / 5C: contact form with HTML5 validation; Part 6F adds JavaScript validation -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <h2>Contact</h2>
+                <p class="section-intro">Have a question or an internship opportunity? Send me a message. Fields marked with * are required.</p>
+
+                <form id="contact-form" class="contact-form" novalidate>
+                    <div class="field">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required minlength="2" maxlength="50" autocomplete="name" aria-describedby="name-error">
+                        <p class="error" id="name-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required maxlength="80" autocomplete="email" aria-describedby="email-error">
+                        <p class="error" id="email-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="reason">Reason for contacting *</label>
+                        <select id="reason" name="reason" required aria-describedby="reason-error">
+                            <option value="">Choose a reason</option>
+                            <option value="Internship">Internship opportunity</option>
+                            <option value="Project">Project collaboration</option>
+                            <option value="Question">General question</option>
+                        </select>
+                        <p class="error" id="reason-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone (optional)</label>
+                        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" aria-describedby="phone-hint phone-error">
+                        <p class="hint" id="phone-hint">10 digits, numbers only.</p>
+                        <p class="error" id="phone-error"></p>
+                    </div>
+
+                    <fieldset class="field field-full">
+                        <legend>Preferred way to reply *</legend>
+                        <div class="choice">
+                            <input type="radio" id="reply-email" name="reply" value="Email" required>
+                            <label for="reply-email">Email</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" id="reply-phone" name="reply" value="Phone">
+                            <label for="reply-phone">Phone call</label>
+                        </div>
+                        <p class="error" id="reply-error"></p>
+                    </fieldset>
+
+                    <div class="field field-full">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500" aria-describedby="message-count message-error"></textarea>
+                        <p class="hint" id="message-count">0 / 500 characters</p>
+                        <p class="error" id="message-error"></p>
+                    </div>
+
+                    <div class="field field-full choice">
+                        <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                        <label for="consent">I understand this is a class project and no email will actually be sent. *</label>
+                    </div>
+                    <p class="error field-full" id="consent-error"></p>
+
+                    <div class="form-buttons field-full">
+                        <button type="submit" class="btn btn-primary">Send message</button>
+                        <button type="reset" class="btn btn-secondary">Clear form</button>
+                    </div>
+                </form>
+
+                <!-- Part 6F: success or error summary shown here (no data is sent to a server) -->
+                <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Part 4A: footer landmark -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year">2026</span> Roger Orfao. Built with HTML, CSS and JavaScript for COP 3835.</p>
+            <p><a href="https://github.com/RogerOrfao">My GitHub profile</a> · <a href="#home">Back to top</a></p>
+        </div>
+    </footer>
+
+    <!-- Part 6A: external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
